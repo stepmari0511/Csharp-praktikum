@@ -11,10 +11,10 @@
 window.TRAINER_CONFIG = {
   // Project Settings → API → Project URL
   // Пример: "https://abcdefghijklmnop.supabase.co"
-  supabaseUrl: 'https://fkcfhobdcbgvdwmbiufy.supabase.co',
+  supabaseUrl: "https://fkcfhobdcbgvdwmbiufy.supabase.co",
 
   // Project Settings → API → anon public (или publishable). Не service_role.
-  supabaseAnonKey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZrY2Zob2JkY2JndmR3bWJpdWZ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMDI3NjksImV4cCI6MjExMTY3ODc2OX0.CMsSvV9QJvBfy8Uwy0UTEeeA8-ROHQihMJarCLtAt54',
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZrY2Zob2JkY2JndmR3bWJpdWZ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMDI3NjksImV4cCI6MjExMTY3ODc2OX0.CMsSvV9QJvBfy8Uwy0UTEeeA8-ROHQihMJarCLtAt54",
 
   // "judge0" — публичный Judge0 CE (по умолчанию).
   // "wandbox" — запасной общедоступный компилятор (Mono).
