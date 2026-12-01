@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Работа с файлами — Практикум C#</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pygments.css">
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">Практикум <span>C#</span></a>
+      <nav class="nav">
+        <a href="../theory/index.html">Теория</a>
+        <a href="../tasks/index.html">Задачи</a>
+        <a href="../library/index.html">Справочник</a>
+        <span id="nav-guest">
+          <a href="../login.html">Войти</a>
+          <a href="../register.html">Регистрация</a>
+        </span>
+        <span id="nav-authed" class="nav-user" hidden>
+          <a href="../dashboard.html">Кабинет</a>
+          <a href="../profile.html" id="nav-name">Профиль</a>
+          <button type="button" class="linkish" id="logout-btn">Выйти</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+  <main class="site-main narrow" id="content" data-page="theory-lesson" data-slug="fayly">
+    <div id="config-banner" hidden></div>
+    <p class="crumb"><a href="index.html">Теория</a> / Дополнительные темы</p>
+    <h1>Работа с файлами</h1>
+    <article class="prose">
+      <p>Для простых случаев достаточно статических методов класса <code>File</code> из пространства имён <code>System.IO</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">System.IO</span><span class="p">;</span>
+
+<span class="n">File</span><span class="p">.</span><span class="n">WriteAllText</span><span class="p">(</span><span class="s">"out.txt"</span><span class="p">,</span><span class="w"> </span><span class="s">"первая строка</span>
+<span class="n">вторая</span><span class="w"> </span><span class="n">строка</span>
+<span class="s">");</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">File</span><span class="p">.</span><span class="n">ReadAllText</span><span class="p">(</span><span class="s">"out.txt"</span><span class="p">);</span>
+<span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">lines</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">File</span><span class="p">.</span><span class="n">ReadAllLines</span><span class="p">(</span><span class="s">"out.txt"</span><span class="p">);</span>
+<span class="n">File</span><span class="p">.</span><span class="n">AppendAllText</span><span class="p">(</span><span class="s">"out.txt"</span><span class="p">,</span><span class="w"> </span><span class="s">"третья</span>
+<span class="s">");</span>
+</code></pre></div>
+
+<p><code>ReadAllText</code> читает файл целиком в одну строку, <code>ReadAllLines</code> — в массив строк без символов перевода. <code>WriteAllText</code> создаёт файл или перезаписывает существующий. <code>AppendAllText</code> дописывает в конец.</p>
+<p>Для набора строк:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">lines</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"один"</span><span class="p">,</span><span class="w"> </span><span class="s">"два"</span><span class="w"> </span><span class="p">};</span>
+<span class="n">File</span><span class="p">.</span><span class="n">WriteAllLines</span><span class="p">(</span><span class="s">"out.txt"</span><span class="p">,</span><span class="w"> </span><span class="n">lines</span><span class="p">);</span>
+</code></pre></div>
+
+<h2>Потоки и using</h2>
+<p>Когда файл большой или его нужно читать постепенно, открывают поток. Конструкция <code>using</code> закроет его даже при исключении:</p>
+<div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">reader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">StreamReader</span><span class="p">(</span><span class="s">"input.txt"</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">string</span><span class="w"> </span><span class="n">line</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">((</span><span class="n">line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">reader</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">())</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">line</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Запись:</p>
+<div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">writer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">StreamWriter</span><span class="p">(</span><span class="s">"output.txt"</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">writer</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">"Результат"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>В новых версиях C# допустима запись <code>using var reader = new StreamReader("input.txt");</code> — объект закроется в конце области видимости.</p>
+<h2>Пути и существование файла</h2>
+<div class="highlight"><pre><span></span><code><span class="kt">string</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Path</span><span class="p">.</span><span class="n">Combine</span><span class="p">(</span><span class="s">"data"</span><span class="p">,</span><span class="w"> </span><span class="s">"notes.txt"</span><span class="p">);</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Path</span><span class="p">.</span><span class="n">GetDirectoryName</span><span class="p">(</span><span class="n">path</span><span class="p">);</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">ext</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Path</span><span class="p">.</span><span class="n">GetExtension</span><span class="p">(</span><span class="n">path</span><span class="p">);</span><span class="w">   </span><span class="c1">// ".txt"</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">File</span><span class="p">.</span><span class="n">Exists</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// ...</span>
+<span class="p">}</span>
+<span class="n">Directory</span><span class="p">.</span><span class="n">CreateDirectory</span><span class="p">(</span><span class="s">"data"</span><span class="p">);</span>
+</code></pre></div>
+
+<p><code>Path.Combine</code> сам подставляет разделитель, принятый в системе (<code>\</code> в Windows, <code>/</code> в Linux и macOS). Склеивать путь через <code>+ "\\" +</code> не стоит.</p>
+<h2>Кодировка</h2>
+<p>По умолчанию .NET пишет и читает текст как UTF-8. Если файл создавали в Блокноте Windows со старой однобайтовой кодировкой, кириллица может прочитаться неправильно. Тогда кодировку указывают явно:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">enc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Encoding</span><span class="p">.</span><span class="n">GetEncoding</span><span class="p">(</span><span class="mi">1251</span><span class="p">);</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">File</span><span class="p">.</span><span class="n">ReadAllText</span><span class="p">(</span><span class="s">"old.txt"</span><span class="p">,</span><span class="w"> </span><span class="n">enc</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Для новых файлов оставляйте UTF-8.</p>
+<h2>Связь с задачами практикума</h2>
+<p>Автоматическая проверка в этом практикуме подаёт данные на стандартный ввод, а не в файл. Приёмы те же: можно мыслить «каждая строка ввода — как строка файла». Если понадобится обработать «файл» в задаче, его содержимое обычно передают через ввод целиком.</p>
+<p>На своей машине полезно отлаживать программу так: сохранить вход в <code>input.txt</code> и запустить <code>dotnet run &lt; input.txt</code> в терминале (в Windows командной строке тоже работает перенаправление).</p>
+    </article>
+    <p class="hint" id="read-hint" hidden>Чтобы отметить урок прочитанным, <a href="../login.html?next=theory/fayly.html">войдите</a>.</p>
+    <form id="read-form" hidden>
+      <button type="submit">Отметить как прочитанный</button>
+    </form>
+    <p class="mark" id="read-done" hidden>Урок отмечен как прочитанный.</p>
+    <nav class="pager"><a href="linq.html">Назад: LINQ</a><a href="osnovy-async.html">Дальше: Основы асинхронности</a></nav>
+  </main>
+  <footer class="site-footer">
+    <div class="inner">
+      <p>Колледж инфраструктурных технологий СВФУ. Учебный практикум по языку C#.</p>
+      <p>
+        <button type="button" class="linkish" id="theme-toggle">Тёмная тема</button>
+      </p>
+    </div>
+  </footer>
+  <script>window.TRAINER_ROOT = "../";</script>
+  <script src="../config.js"></script>
+  <script src="../vendor/supabase.js"></script>
+  <script src="../js/site.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/runner.js"></script>
+  <script src="../data/lessons.js"></script>
+  
+  <script src="../js/app.js"></script>
+</body>
+</html>

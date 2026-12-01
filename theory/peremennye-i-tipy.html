@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Переменные и типы — Практикум C#</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pygments.css">
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">Практикум <span>C#</span></a>
+      <nav class="nav">
+        <a href="../theory/index.html">Теория</a>
+        <a href="../tasks/index.html">Задачи</a>
+        <a href="../library/index.html">Справочник</a>
+        <span id="nav-guest">
+          <a href="../login.html">Войти</a>
+          <a href="../register.html">Регистрация</a>
+        </span>
+        <span id="nav-authed" class="nav-user" hidden>
+          <a href="../dashboard.html">Кабинет</a>
+          <a href="../profile.html" id="nav-name">Профиль</a>
+          <button type="button" class="linkish" id="logout-btn">Выйти</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+  <main class="site-main narrow" id="content" data-page="theory-lesson" data-slug="peremennye-i-tipy">
+    <div id="config-banner" hidden></div>
+    <p class="crumb"><a href="index.html">Теория</a> / Основы</p>
+    <h1>Переменные и типы</h1>
+    <article class="prose">
+      <p>Переменная — это именованная ячейка, в которой хранится значение определённого типа. В C# тип указывают явно или поручают компилятору вывести его из инициализатора.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">18</span><span class="p">;</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.74</span><span class="p">;</span>
+<span class="kt">decimal</span><span class="w"> </span><span class="n">price</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">199.90m</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">ready</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="kt">char</span><span class="w"> </span><span class="n">mark</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'A'</span><span class="p">;</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Иван"</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Суффикс <code>m</code> у <code>decimal</code> обязателен: иначе литерал с точкой считается типом <code>double</code>. Для символа — одинарные кавычки, для строки — двойные.</p>
+<h2>Целые и вещественные</h2>
+<p>Чаще всего берут <code>int</code> (примерно от −2 миллиардов до 2 миллиардов) и <code>long</code>, если числа могут быть больше. <code>byte</code> и <code>short</code> нужны реже, обычно когда важно экономить память или работать с двоичными данными.</p>
+<p>Для дробных величин есть <code>double</code> (его хватает в большинстве учебных задач) и <code>decimal</code> (удобен для денег: считает десятичные дроби без двоичной погрешности, которая есть у <code>0.1</code> в <code>double</code>).</p>
+<p>Целое деление отбрасывает дробную часть:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">b</span><span class="p">);</span><span class="w">      </span><span class="c1">// 3</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2.0</span><span class="p">);</span><span class="w">    </span><span class="c1">// 3.5 — одно из чисел вещественное</span>
+</code></pre></div>
+
+<p>Если результат деления двух <code>int</code> нужно получить как дробь, хотя бы один операнд приводят к <code>double</code>: <code>(double)a / b</code>.</p>
+<h2>Объявление, инициализация, константы</h2>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w">          </span><span class="c1">// объявили, значения ещё нет</span>
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w">          </span><span class="c1">// присвоили</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w">      </span><span class="c1">// сразу объявили и инициализировали</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Курс"</span><span class="p">;</span><span class="w">  </span><span class="c1">// компилятор выводит тип string</span>
+</code></pre></div>
+
+<p>Локальную переменную нельзя читать, пока ей не присвоили значение: компилятор это отследит. <code>const</code> должен быть известен во время компиляции. <code>var</code> не делает переменную «без типа»: тип просто записывает компилятор, и позже его сменить нельзя.</p>
+<p>Имя переменной начинается с буквы или <code>_</code>, может содержать цифры. Принято писать локальные переменные в camelCase (<code>studentName</code>), а константы и публичные элементы — иначе, к этому мы вернёмся в теме про классы.</p>
+<h2>Преобразование типов</h2>
+<p>Неявное преобразование разрешено, когда информация не теряется: <code>int</code> можно записать в <code>long</code> или в <code>double</code>. Обратное — только явно:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">double</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3.9</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">x</span><span class="p">;</span><span class="w">           </span><span class="c1">// 3, дробная часть отброшена</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Convert</span><span class="p">.</span><span class="n">ToInt32</span><span class="p">(</span><span class="mf">3.9</span><span class="p">);</span><span class="w">  </span><span class="c1">// 4, здесь округление</span>
+</code></pre></div>
+
+<p>Из строки:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="s">"42"</span><span class="p">);</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">double</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="s">"3.14"</span><span class="p">,</span><span class="w"> </span><span class="n">CultureInfo</span><span class="p">.</span><span class="n">InvariantCulture</span><span class="p">);</span>
+</code></pre></div>
+
+<p><code>Parse</code> бросает исключение, если текст не является числом. Когда вход может быть некорректным, лучше <code>TryParse</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="k">value</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="k">value</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">else</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">"Не число"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>В задачах практикума, если в условии сказано, что на вход подаётся целое число, достаточно <code>Parse</code>. <code>TryParse</code> понадобится в заданиях на обработку ошибок.</p>
+<h2>Ссылочные и значимые типы — коротко</h2>
+<p>Числа, <code>bool</code>, <code>char</code>, перечисления и структуры — значимые типы: при присваивании копируется само значение. Классы, массивы и строки — ссылочные: копируется ссылка на тот же объект. Строки при этом неизменяемы, поэтому обращение с ними обычно не приводит к неожиданным побочным эффектам. Подробнее о ссылках поговорим в теме про классы и массивы.</p>
+    </article>
+    <p class="hint" id="read-hint" hidden>Чтобы отметить урок прочитанным, <a href="../login.html?next=theory/peremennye-i-tipy.html">войдите</a>.</p>
+    <form id="read-form" hidden>
+      <button type="submit">Отметить как прочитанный</button>
+    </form>
+    <p class="mark" id="read-done" hidden>Урок отмечен как прочитанный.</p>
+    <nav class="pager"><a href="vvedenie-i-net.html">Назад: Введение и платформа .NET</a><a href="operatory.html">Дальше: Операторы</a></nav>
+  </main>
+  <footer class="site-footer">
+    <div class="inner">
+      <p>Колледж инфраструктурных технологий СВФУ. Учебный практикум по языку C#.</p>
+      <p>
+        <button type="button" class="linkish" id="theme-toggle">Тёмная тема</button>
+      </p>
+    </div>
+  </footer>
+  <script>window.TRAINER_ROOT = "../";</script>
+  <script src="../config.js"></script>
+  <script src="../vendor/supabase.js"></script>
+  <script src="../js/site.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/runner.js"></script>
+  <script src="../data/lessons.js"></script>
+  
+  <script src="../js/app.js"></script>
+</body>
+</html>

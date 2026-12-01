@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Классы и объектно-ориентированное программирование — Практикум C#</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pygments.css">
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">Практикум <span>C#</span></a>
+      <nav class="nav">
+        <a href="../theory/index.html">Теория</a>
+        <a href="../tasks/index.html">Задачи</a>
+        <a href="../library/index.html">Справочник</a>
+        <span id="nav-guest">
+          <a href="../login.html">Войти</a>
+          <a href="../register.html">Регистрация</a>
+        </span>
+        <span id="nav-authed" class="nav-user" hidden>
+          <a href="../dashboard.html">Кабинет</a>
+          <a href="../profile.html" id="nav-name">Профиль</a>
+          <button type="button" class="linkish" id="logout-btn">Выйти</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+  <main class="site-main narrow" id="content" data-page="theory-lesson" data-slug="klassy-i-oop">
+    <div id="config-banner" hidden></div>
+    <p class="crumb"><a href="index.html">Теория</a> / Основные конструкции</p>
+    <h1>Классы и объектно-ориентированное программирование</h1>
+    <article class="prose">
+      <p>Класс описывает устройство объекта: какие у него данные и какие действия он умеет выполнять. Объект (экземпляр) создают оператором <code>new</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Student</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Name</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Score</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">Student</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">score</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="w">        </span><span class="n">Score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">score</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Passed</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Score</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">60</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Student</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Student</span><span class="p">(</span><span class="s">"Ира"</span><span class="p">,</span><span class="w"> </span><span class="mi">75</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">Name</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">Passed</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Конструктор называется так же, как класс, и не имеет типа возврата. Он выполняется при <code>new</code> и задаёт начальное состояние.</p>
+<h2>Инкапсуляция</h2>
+<p>Поля лучше не оставлять открытыми без нужды. Обычная схема — закрытое поле и свойство:</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">BankAccount</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="kt">decimal</span><span class="w"> </span><span class="n">balance</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">decimal</span><span class="w"> </span><span class="n">Balance</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">get</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">balance</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">private</span><span class="w"> </span><span class="k">set</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">value</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Deposit</span><span class="p">(</span><span class="kt">decimal</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">amount</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">            </span><span class="n">Balance</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">amount</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>private</code> виден только внутри класса, <code>public</code> — отовсюду, <code>protected</code> — в классе и его наследниках. Краткая запись свойства: <code>public string Name { get; set; }</code>. Компилятор сам заведёт скрытое поле.</p>
+<p>Инкапсуляция нужна не «для галочки»: она позволяет проверять значения (нельзя положить отрицательную сумму) и позже менять внутреннее устройство, не ломая внешний код.</p>
+<h2>Наследование</h2>
+<p>Класс может расширить другой, унаследовав его члены и добавив свои.</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Person</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">Person</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">name</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Describe</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Name</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Teacher</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Person</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Subject</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">Teacher</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">subject</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="k">base</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Subject</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">subject</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Describe</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">$"{Name}, преподаватель ({Subject})"</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>base(...)</code> вызывает конструктор родителя. <code>virtual</code> разрешает наследнику заменить метод, <code>override</code> эту замену выполняет.</p>
+<p>У класса один прямой родитель. Если общее поведение нужно «подмешать» из нескольких мест, используют интерфейсы.</p>
+<h2>Полиморфизм</h2>
+<p>Переменная базового типа может ссылаться на объект наследника. Вызов виртуального метода выберет реализацию того класса, чей объект создан на самом деле:</p>
+<div class="highlight"><pre><span></span><code><span class="n">Person</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Teacher</span><span class="p">(</span><span class="s">"Алексеев"</span><span class="p">,</span><span class="w"> </span><span class="s">"Программирование"</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">Describe</span><span class="p">());</span>
+</code></pre></div>
+
+<p>Это удобно, когда в списке <code>List&lt;Person&gt;</code> лежат и студенты, и преподаватели, а печать или расчёт для каждого свой.</p>
+<h2>Интерфейсы</h2>
+<p>Интерфейс задаёт набор членов, которые класс обязуется реализовать. У интерфейса нет полей с данными (в учебном подмножестве мы считаем его чистым договором).</p>
+<div class="highlight"><pre><span></span><code><span class="k">interface</span><span class="w"> </span><span class="n">IPrintable</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">void</span><span class="w"> </span><span class="nf">Print</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Report</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">IPrintable</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Title</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Print</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">Title</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Класс может реализовывать несколько интерфейсов. Через интерфейс часто описывают возможность: «это можно сравнить» (<code>IComparable&lt;T&gt;</code>), «это можно перечислить» (<code>IEnumerable&lt;T&gt;</code>).</p>
+<h2>Совсем коротко</h2>
+<ul>
+<li>Класс — чертёж, объект — экземпляр.</li>
+<li>Состояние прячут, снаружи оставляют понятные методы и свойства.</li>
+<li>Наследование выражает отношение «является разновидностью».</li>
+<li>Полиморфизм позволяет работать с разными объектами через общий интерфейс или базовый тип.</li>
+</ul>
+    </article>
+    <p class="hint" id="read-hint" hidden>Чтобы отметить урок прочитанным, <a href="../login.html?next=theory/klassy-i-oop.html">войдите</a>.</p>
+    <form id="read-form" hidden>
+      <button type="submit">Отметить как прочитанный</button>
+    </form>
+    <p class="mark" id="read-done" hidden>Урок отмечен как прочитанный.</p>
+    <nav class="pager"><a href="metody.html">Назад: Методы</a><a href="kollekcii-obobshcheniya.html">Дальше: Коллекции и обобщения</a></nav>
+  </main>
+  <footer class="site-footer">
+    <div class="inner">
+      <p>Колледж инфраструктурных технологий СВФУ. Учебный практикум по языку C#.</p>
+      <p>
+        <button type="button" class="linkish" id="theme-toggle">Тёмная тема</button>
+      </p>
+    </div>
+  </footer>
+  <script>window.TRAINER_ROOT = "../";</script>
+  <script src="../config.js"></script>
+  <script src="../vendor/supabase.js"></script>
+  <script src="../js/site.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/runner.js"></script>
+  <script src="../data/lessons.js"></script>
+  
+  <script src="../js/app.js"></script>
+</body>
+</html>

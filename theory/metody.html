@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Методы — Практикум C#</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pygments.css">
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">Практикум <span>C#</span></a>
+      <nav class="nav">
+        <a href="../theory/index.html">Теория</a>
+        <a href="../tasks/index.html">Задачи</a>
+        <a href="../library/index.html">Справочник</a>
+        <span id="nav-guest">
+          <a href="../login.html">Войти</a>
+          <a href="../register.html">Регистрация</a>
+        </span>
+        <span id="nav-authed" class="nav-user" hidden>
+          <a href="../dashboard.html">Кабинет</a>
+          <a href="../profile.html" id="nav-name">Профиль</a>
+          <button type="button" class="linkish" id="logout-btn">Выйти</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+  <main class="site-main narrow" id="content" data-page="theory-lesson" data-slug="metody">
+    <div id="config-banner" hidden></div>
+    <p class="crumb"><a href="index.html">Теория</a> / Основы</p>
+    <h1>Методы</h1>
+    <article class="prose">
+      <p>Метод — именованный фрагмент кода с входными параметрами и, при необходимости, результатом. Его пишут, чтобы не копировать одну и ту же логику и чтобы программу было проще читать.</p>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">Sum</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Sum</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">s</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>static</code> здесь означает, что метод принадлежит классу, а не конкретному объекту. Пока мы пишем всё в <code>Program</code>, методы тоже объявляем как <code>static</code>.</p>
+<h2>Сигнатура и возврат значения</h2>
+<p>Сигнатура — это имя метода и типы параметров. Тип перед именем — тип результата. Если метод только выполняет действие и ничего не возвращает, пишут <code>void</code>. Оператор <code>return</code> в <code>void</code>-методе просто завершает работу.</p>
+<p>Как только выполнение доходит до <code>return выражение</code>, метод заканчивается и отдаёт значение. Дальнейшие строки в этом вызове не выполняются.</p>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">Max</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>Параметры</h2>
+<p>Параметры — локальные переменные метода, которым при вызове подставляют аргументы. Значимые типы передаются по значению: изменение параметра не меняет исходную переменную вызывающего кода.</p>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">TryChange</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">TryChange</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">n</span><span class="p">);</span><span class="w">  </span><span class="c1">// 1</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Если нужно вернуть несколько значений, обычно возвращают кортеж или пользуются модификатором <code>out</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">TryDivide</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>ref</code> позволяет передать переменную так, чтобы метод работал с тем же экземпляром (для значимых типов — с той же ячейкой). На первых порах достаточно обычных параметров и <code>return</code>.</p>
+<p>У параметра можно указать значение по умолчанию: <code>static int Clamp(int x, int lo = 0, int hi = 100)</code>. Такие параметры ставят в конец списка.</p>
+<h2>Перегрузка</h2>
+<p>Несколько методов могут носить одно имя, если различаются числом или типами параметров. Это называется перегрузкой.</p>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">Area</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">side</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">side</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">side</span><span class="p">;</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">Area</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Компилятор выбирает подходящий вариант по аргументам. Различаться только типом результата методы не могут.</p>
+<p>Стрелка <code>=&gt;</code> здесь — тело-выражение: короткий способ записать метод из одного <code>return</code>.</p>
+<h2>Зачем выносить код в методы</h2>
+<p>Подсчёт НОД, проверка «число простое», разбор строки с числами — всё это удобно держать отдельными методами и вызывать из <code>Main</code>. Имя метода должно говорить, что он делает (<code>IsPrime</code>, <code>ReadInts</code>, <code>Gcd</code>), а не как устроен внутри.</p>
+    </article>
+    <p class="hint" id="read-hint" hidden>Чтобы отметить урок прочитанным, <a href="../login.html?next=theory/metody.html">войдите</a>.</p>
+    <form id="read-form" hidden>
+      <button type="submit">Отметить как прочитанный</button>
+    </form>
+    <p class="mark" id="read-done" hidden>Урок отмечен как прочитанный.</p>
+    <nav class="pager"><a href="stroki.html">Назад: Строки</a><a href="klassy-i-oop.html">Дальше: Классы и объектно-ориентированное программирование</a></nav>
+  </main>
+  <footer class="site-footer">
+    <div class="inner">
+      <p>Колледж инфраструктурных технологий СВФУ. Учебный практикум по языку C#.</p>
+      <p>
+        <button type="button" class="linkish" id="theme-toggle">Тёмная тема</button>
+      </p>
+    </div>
+  </footer>
+  <script>window.TRAINER_ROOT = "../";</script>
+  <script src="../config.js"></script>
+  <script src="../vendor/supabase.js"></script>
+  <script src="../js/site.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/runner.js"></script>
+  <script src="../data/lessons.js"></script>
+  
+  <script src="../js/app.js"></script>
+</body>
+</html>

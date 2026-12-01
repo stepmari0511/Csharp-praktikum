@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Основы асинхронности — Практикум C#</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pygments.css">
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">Практикум <span>C#</span></a>
+      <nav class="nav">
+        <a href="../theory/index.html">Теория</a>
+        <a href="../tasks/index.html">Задачи</a>
+        <a href="../library/index.html">Справочник</a>
+        <span id="nav-guest">
+          <a href="../login.html">Войти</a>
+          <a href="../register.html">Регистрация</a>
+        </span>
+        <span id="nav-authed" class="nav-user" hidden>
+          <a href="../dashboard.html">Кабинет</a>
+          <a href="../profile.html" id="nav-name">Профиль</a>
+          <button type="button" class="linkish" id="logout-btn">Выйти</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+  <main class="site-main narrow" id="content" data-page="theory-lesson" data-slug="osnovy-async">
+    <div id="config-banner" hidden></div>
+    <p class="crumb"><a href="index.html">Теория</a> / Дополнительные темы</p>
+    <h1>Основы асинхронности</h1>
+    <article class="prose">
+      <p>Некоторые операции занимают время не потому, что процессор считает, а потому что программа ждёт ответа: сеть, диск, таймер. Если в этот момент заблокировать поток методом вроде <code>Thread.Sleep</code> или <code>.Result</code>, приложение (особенно с интерфейсом или сервером) перестанет реагировать на другие события.</p>
+<p>Асинхронный метод помечают словом <code>async</code> и возвращают <code>Task</code> или <code>Task&lt;T&gt;</code>. Внутри него пишут <code>await</code> — «продолжить, когда операция завершится», не занимая поток ожиданием впустую.</p>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="nf">TickAsync</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">"старт"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="n">Task</span><span class="p">.</span><span class="n">Delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">"прошло 0,5 с"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>Task.Delay</code> — асинхронная пауза, учебный аналог ожидания внешней операции. <code>await</code> можно использовать только внутри <code>async</code>-метода.</p>
+<h2>Task и возврат значения</h2>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="n">Task</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">ReadNumberAsync</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">string</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">StreamReader</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">OpenStandardInput</span><span class="p">()).</span><span class="n">ReadLineAsync</span><span class="p">();</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">line</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>Task&lt;int&gt;</code> — это «обещание» целого числа. После <code>await</code> получается уже <code>int</code>. Ошибки внутри асинхронного метода тоже превращаются в исключения: их ловят вокруг <code>await</code>.</p>
+<p>Точку входа тоже можно сделать асинхронной:</p>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="nf">Main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nf">TickAsync</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>Что не стоит делать</h2>
+<ul>
+<li>Вызывать <code>.Result</code> или <code>.Wait()</code> у <code>Task</code> в прикладном коде: легко получить взаимоблокировку и тем самым потерять смысл асинхронности.</li>
+<li>Помечать метод <code>async void</code>, кроме обработчиков событий: исключения из такого метода трудно перехватить. В обычных методах — <code>async Task</code>.</li>
+<li>Забывать, что после <code>await</code> выполнение продолжается, но не обязательно на том же потоке. Для консольных учебных программ это почти незаметно.</li>
+</ul>
+<h2>Несколько операций сразу</h2>
+<div class="highlight"><pre><span></span><code><span class="n">Task</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">File</span><span class="p">.</span><span class="n">ReadAllTextAsync</span><span class="p">(</span><span class="s">"a.txt"</span><span class="p">);</span>
+<span class="n">Task</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">File</span><span class="p">.</span><span class="n">ReadAllTextAsync</span><span class="p">(</span><span class="s">"b.txt"</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="n">Task</span><span class="p">.</span><span class="n">WhenAll</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">textA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">Result</span><span class="p">;</span><span class="w"> </span><span class="c1">// здесь задача уже завершена</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">textB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+</code></pre></div>
+
+<p><code>WhenAll</code> ждёт завершения всех переданных задач. <code>WhenAny</code> — первой из них.</p>
+<p>Асинхронность не ускоряет арифметику и не заменяет циклы. Её имеет смысл применять, когда программа реально ждёт ввод-вывод. В задачах практикума проверка идёт через обычный стандартный ввод, поэтому решения там пишут синхронно. Этот урок нужен, чтобы следующий шаг — чтение файлов, запросы к сети, интерфейс — не начинать вслепую.</p>
+<p>Краткое правило: внутри <code>async</code> метода ждут другие <code>Task</code> через <code>await</code>; сами пишут <code>async Task</code>; блокирующие <code>.Result</code> и <code>Thread.Sleep</code> не используют без крайней нужды.</p>
+    </article>
+    <p class="hint" id="read-hint" hidden>Чтобы отметить урок прочитанным, <a href="../login.html?next=theory/osnovy-async.html">войдите</a>.</p>
+    <form id="read-form" hidden>
+      <button type="submit">Отметить как прочитанный</button>
+    </form>
+    <p class="mark" id="read-done" hidden>Урок отмечен как прочитанный.</p>
+    <nav class="pager"><a href="fayly.html">Назад: Работа с файлами</a></nav>
+  </main>
+  <footer class="site-footer">
+    <div class="inner">
+      <p>Колледж инфраструктурных технологий СВФУ. Учебный практикум по языку C#.</p>
+      <p>
+        <button type="button" class="linkish" id="theme-toggle">Тёмная тема</button>
+      </p>
+    </div>
+  </footer>
+  <script>window.TRAINER_ROOT = "../";</script>
+  <script src="../config.js"></script>
+  <script src="../vendor/supabase.js"></script>
+  <script src="../js/site.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/runner.js"></script>
+  <script src="../data/lessons.js"></script>
+  
+  <script src="../js/app.js"></script>
+</body>
+</html>

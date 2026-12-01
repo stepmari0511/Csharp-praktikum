@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LINQ — Практикум C#</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pygments.css">
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">Практикум <span>C#</span></a>
+      <nav class="nav">
+        <a href="../theory/index.html">Теория</a>
+        <a href="../tasks/index.html">Задачи</a>
+        <a href="../library/index.html">Справочник</a>
+        <span id="nav-guest">
+          <a href="../login.html">Войти</a>
+          <a href="../register.html">Регистрация</a>
+        </span>
+        <span id="nav-authed" class="nav-user" hidden>
+          <a href="../dashboard.html">Кабинет</a>
+          <a href="../profile.html" id="nav-name">Профиль</a>
+          <button type="button" class="linkish" id="logout-btn">Выйти</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+  <main class="site-main narrow" id="content" data-page="theory-lesson" data-slug="linq">
+    <div id="config-banner" hidden></div>
+    <p class="crumb"><a href="index.html">Теория</a> / Дополнительные темы</p>
+    <h1>LINQ</h1>
+    <article class="prose">
+      <p>LINQ (Language Integrated Query) — набор методов для запросов к коллекциям: отбор, проекция, сортировка, группировка. Подключается пространством имён <code>System.Linq</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">};</span>
+<span class="n">IEnumerable</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">evens</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">Where</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="n">IEnumerable</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">squares</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">evens</span><span class="p">.</span><span class="n">Select</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">);</span>
+<span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">squares</span><span class="p">.</span><span class="n">OrderBy</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="p">).</span><span class="n">ToArray</span><span class="p">();</span>
+</code></pre></div>
+
+<p>Лямбда <code>x =&gt; x % 2 == 0</code> — короткий безымянный метод: слева параметры, справа выражение. В <code>Where</code> она играет роль условия, в <code>Select</code> — преобразования, в <code>OrderBy</code> — ключа сортировки.</p>
+<h2>Частые методы</h2>
+<ul>
+<li><code>Where</code> — оставить элементы, для которых условие истинно.</li>
+<li><code>Select</code> — получить из каждого элемента новое значение.</li>
+<li><code>OrderBy</code> / <code>OrderByDescending</code> — сортировка. Затем можно добавить <code>ThenBy</code>.</li>
+<li><code>First</code> / <code>FirstOrDefault</code> — первый элемент (второй вариант вернёт значение по умолчанию, если последовательность пуста).</li>
+<li><code>Last</code> / <code>LastOrDefault</code> — аналогично для последнего.</li>
+<li><code>Any</code> / <code>All</code> — есть ли хотя бы один подходящий / все ли подходят.</li>
+<li><code>Count</code> — количество (можно с условием: <code>Count(x =&gt; x &gt; 0)</code>).</li>
+<li><code>Sum</code>, <code>Min</code>, <code>Max</code>, <code>Average</code> — агрегаты для чисел.</li>
+<li><code>Distinct</code> — уникальные значения.</li>
+<li><code>Take</code>, <code>Skip</code> — взять или пропустить несколько первых.</li>
+<li><code>GroupBy</code> — сгруппировать по ключу.</li>
+<li><code>ToList</code>, <code>ToArray</code>, <code>ToDictionary</code> — материализовать результат.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">students</span>
+<span class="w">    </span><span class="p">.</span><span class="n">GroupBy</span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">Score</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">OrderBy</span><span class="p">(</span><span class="n">g</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">g</span><span class="p">.</span><span class="n">Key</span><span class="p">);</span>
+
+<span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">groups</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"{g.Key}: {g.Count()}"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>Отложенное выполнение</h2>
+<p><code>Where</code> и <code>Select</code> сами по себе не перебирают коллекцию. Перебор начинается, когда результат используют: в <code>foreach</code>, <code>ToList</code>, <code>Count</code>, <code>First</code>. Это удобно собирать цепочкой, но важно помнить: если исходный список потом изменится, повторный перебор увидит уже новые данные. Когда нужен снимок — вызовите <code>ToList()</code>.</p>
+<p>Методы вроде <code>Count()</code>, <code>Sum()</code>, <code>First()</code> выполняют запрос сразу.</p>
+<h2>Синтаксис запросов</h2>
+<p>Тот же запрос можно записать словами <code>from</code>, <code>where</code>, <code>select</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="k">from</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">a</span>
+<span class="w">    </span><span class="k">where</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">    </span><span class="k">orderby</span><span class="w"> </span><span class="n">x</span>
+<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Это равносильно цепочке методов. В практикуме достаточно методов: они проще сочетаются с остальным кодом.</p>
+<p>LINQ не обязателен: любую такую задачу можно решить циклом. Но для фильтрации и сортировки запись получается короче и понятнее, если цепочка не слишком длинная.</p>
+    </article>
+    <p class="hint" id="read-hint" hidden>Чтобы отметить урок прочитанным, <a href="../login.html?next=theory/linq.html">войдите</a>.</p>
+    <form id="read-form" hidden>
+      <button type="submit">Отметить как прочитанный</button>
+    </form>
+    <p class="mark" id="read-done" hidden>Урок отмечен как прочитанный.</p>
+    <nav class="pager"><a href="isklyucheniya.html">Назад: Исключения</a><a href="fayly.html">Дальше: Работа с файлами</a></nav>
+  </main>
+  <footer class="site-footer">
+    <div class="inner">
+      <p>Колледж инфраструктурных технологий СВФУ. Учебный практикум по языку C#.</p>
+      <p>
+        <button type="button" class="linkish" id="theme-toggle">Тёмная тема</button>
+      </p>
+    </div>
+  </footer>
+  <script>window.TRAINER_ROOT = "../";</script>
+  <script src="../config.js"></script>
+  <script src="../vendor/supabase.js"></script>
+  <script src="../js/site.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/runner.js"></script>
+  <script src="../data/lessons.js"></script>
+  
+  <script src="../js/app.js"></script>
+</body>
+</html>

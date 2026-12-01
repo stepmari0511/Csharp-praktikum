@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кабинет — Практикум C#</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pygments.css">
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">Практикум <span>C#</span></a>
+      <nav class="nav">
+        <a href="theory/index.html">Теория</a>
+        <a href="tasks/index.html">Задачи</a>
+        <a href="library/index.html">Справочник</a>
+        <span id="nav-guest">
+          <a href="login.html">Войти</a>
+          <a href="register.html">Регистрация</a>
+        </span>
+        <span id="nav-authed" class="nav-user" hidden>
+          <a href="dashboard.html">Кабинет</a>
+          <a href="profile.html" id="nav-name">Профиль</a>
+          <button type="button" class="linkish" id="logout-btn">Выйти</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+  <main class="site-main narrow" id="content" data-page="dashboard">
+    <div id="config-banner" hidden></div>
+    <div id="need-login" hidden>
+      <h1>Кабинет</h1>
+      <p>Кабинет доступен после <a href="login.html?next=dashboard.html">входа</a>.</p>
+    </div>
+    <div id="dashboard-body" hidden>
+      <h1>Кабинет</h1>
+      <p id="dash-hello"></p>
+      <p class="progress-line" id="dash-progress"></p>
+      <div class="meter" id="meter-lessons" aria-hidden="true"><span style="width:0"></span></div>
+      <div class="meter" id="meter-tasks" aria-hidden="true"><span class="alt" style="width:0"></span></div>
+      <p id="dash-next-lesson"></p>
+      <p id="dash-next-task"></p>
+      <div id="dash-recent" hidden>
+        <h2>Последние попытки</h2>
+        <table class="plain">
+          <thead><tr><th>Когда</th><th>Задача</th><th>Результат</th></tr></thead>
+          <tbody id="dash-recent-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="inner">
+      <p>Колледж инфраструктурных технологий СВФУ. Учебный практикум по языку C#.</p>
+      <p>
+        <button type="button" class="linkish" id="theme-toggle">Тёмная тема</button>
+      </p>
+    </div>
+  </footer>
+  <script>window.TRAINER_ROOT = "";</script>
+  <script src="config.js"></script>
+  <script src="vendor/supabase.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/runner.js"></script>
+  <script src="data/lessons.js"></script>
+  <script src="data/tasks.js"></script>
+  
+  <script src="js/app.js"></script>
+</body>
+</html>
