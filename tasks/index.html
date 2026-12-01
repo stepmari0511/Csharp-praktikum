@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Задачи — Практикум C#</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pygments.css">
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">Практикум <span>C#</span></a>
+      <nav class="nav">
+        <a href="../theory/index.html">Теория</a>
+        <a href="../tasks/index.html">Задачи</a>
+        <a href="../library/index.html">Справочник</a>
+        <span id="nav-guest">
+          <a href="../login.html">Войти</a>
+          <a href="../register.html">Регистрация</a>
+        </span>
+        <span id="nav-authed" class="nav-user" hidden>
+          <a href="../dashboard.html">Кабинет</a>
+          <a href="../profile.html" id="nav-name">Профиль</a>
+          <button type="button" class="linkish" id="logout-btn">Выйти</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+  <main class="site-main" id="content" data-page="tasks-index">
+    <div id="config-banner" hidden></div>
+    <h1>Задачи</h1>
+    <p>Решение — консольная программа на C#: она читает данные со стандартного ввода и печатает ответ. Не добавляйте приглашения вроде «Введите число». После отправки программа компилируется общедоступным сервисом и прогоняется по открытым и скрытым тестам.</p>
+    <p>Скрытые тесты не показываются на странице задачи, но лежат в файлах сайта, потому что проверка выполняется в браузере: их можно увидеть в исходных данных. Они нужны, чтобы не подсказывать ответ сразу.</p>
+    <p class="filters level-filter">
+      Уровень:
+      <a href="#" class="is-on" data-level="">все (30)</a>
+      <a href="#" data-level="easy">лёгкие (12)</a>
+      <a href="#" data-level="medium">средние (12)</a>
+      <a href="#" data-level="hard">сложные (6)</a>
+    </p>
+    <table class="plain">
+      <thead>
+        <tr>
+          <th>№</th>
+          <th>Задача</th>
+          <th>Уровень</th>
+          <th>Тема</th>
+          <th class="col-status" hidden>Статус</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-task="summa-dvuh" data-level="easy"><td>1</td><td><a href="summa-dvuh.html">Сумма двух чисел</a></td><td>лёгкая</td><td><a href="../theory/vvedenie-i-net.html">Введение и платформа .NET</a></td><td class="col-status" hidden></td></tr><tr data-task="perimetr-pryamougolnika" data-level="easy"><td>2</td><td><a href="perimetr-pryamougolnika.html">Периметр прямоугольника</a></td><td>лёгкая</td><td><a href="../theory/peremennye-i-tipy.html">Переменные и типы</a></td><td class="col-status" hidden></td></tr><tr data-task="maksimum-iz-dvuh" data-level="easy"><td>3</td><td><a href="maksimum-iz-dvuh.html">Максимум из двух чисел</a></td><td>лёгкая</td><td><a href="../theory/operatory.html">Операторы</a></td><td class="col-status" hidden></td></tr><tr data-task="chetnoe-ili-nechetnoe" data-level="easy"><td>4</td><td><a href="chetnoe-ili-nechetnoe.html">Чётное или нечётное</a></td><td>лёгкая</td><td><a href="../theory/usloviya.html">Условные конструкции</a></td><td class="col-status" hidden></td></tr><tr data-task="znak-chisla" data-level="easy"><td>5</td><td><a href="znak-chisla.html">Знак числа</a></td><td>лёгкая</td><td><a href="../theory/usloviya.html">Условные конструкции</a></td><td class="col-status" hidden></td></tr><tr data-task="summa-ot-1-do-n" data-level="easy"><td>6</td><td><a href="summa-ot-1-do-n.html">Сумма чисел от 1 до N</a></td><td>лёгкая</td><td><a href="../theory/cikly.html">Циклы</a></td><td class="col-status" hidden></td></tr><tr data-task="faktorial" data-level="easy"><td>7</td><td><a href="faktorial.html">Факториал</a></td><td>лёгкая</td><td><a href="../theory/cikly.html">Циклы</a></td><td class="col-status" hidden></td></tr><tr data-task="kolichestvo-cifr" data-level="easy"><td>8</td><td><a href="kolichestvo-cifr.html">Количество цифр</a></td><td>лёгкая</td><td><a href="../theory/cikly.html">Циклы</a></td><td class="col-status" hidden></td></tr><tr data-task="perevorot-stroki" data-level="easy"><td>9</td><td><a href="perevorot-stroki.html">Переворот строки</a></td><td>лёгкая</td><td><a href="../theory/stroki.html">Строки</a></td><td class="col-status" hidden></td></tr><tr data-task="poisk-v-massive" data-level="easy"><td>10</td><td><a href="poisk-v-massive.html">Есть ли число в наборе</a></td><td>лёгкая</td><td><a href="../theory/massivy-i-spiski.html">Массивы и списки</a></td><td class="col-status" hidden></td></tr><tr data-task="srednee-arifmeticheskoe" data-level="easy"><td>11</td><td><a href="srednee-arifmeticheskoe.html">Среднее арифметическое</a></td><td>лёгкая</td><td><a href="../theory/massivy-i-spiski.html">Массивы и списки</a></td><td class="col-status" hidden></td></tr><tr data-task="kolichestvo-slov" data-level="easy"><td>12</td><td><a href="kolichestvo-slov.html">Количество слов</a></td><td>лёгкая</td><td><a href="../theory/stroki.html">Строки</a></td><td class="col-status" hidden></td></tr><tr data-task="chislo-fibonachchi" data-level="medium"><td>13</td><td><a href="chislo-fibonachchi.html">Число Фибоначчи</a></td><td>средняя</td><td><a href="../theory/cikly.html">Циклы</a></td><td class="col-status" hidden></td></tr><tr data-task="prostoe-chislo" data-level="medium"><td>14</td><td><a href="prostoe-chislo.html">Простое число</a></td><td>средняя</td><td><a href="../theory/metody.html">Методы</a></td><td class="col-status" hidden></td></tr><tr data-task="nod" data-level="medium"><td>15</td><td><a href="nod.html">Наибольший общий делитель</a></td><td>средняя</td><td><a href="../theory/metody.html">Методы</a></td><td class="col-status" hidden></td></tr><tr data-task="palindrom" data-level="medium"><td>16</td><td><a href="palindrom.html">Палиндром</a></td><td>средняя</td><td><a href="../theory/stroki.html">Строки</a></td><td class="col-status" hidden></td></tr><tr data-task="podschet-glasnyh" data-level="medium"><td>17</td><td><a href="podschet-glasnyh.html">Подсчёт гласных</a></td><td>средняя</td><td><a href="../theory/stroki.html">Строки</a></td><td class="col-status" hidden></td></tr><tr data-task="vtoroy-maksimum" data-level="medium"><td>18</td><td><a href="vtoroy-maksimum.html">Второй максимум</a></td><td>средняя</td><td><a href="../theory/massivy-i-spiski.html">Массивы и списки</a></td><td class="col-status" hidden></td></tr><tr data-task="chastota-cifr" data-level="medium"><td>19</td><td><a href="chastota-cifr.html">Частота цифр</a></td><td>средняя</td><td><a href="../theory/massivy-i-spiski.html">Массивы и списки</a></td><td class="col-status" hidden></td></tr><tr data-task="chastota-slov" data-level="medium"><td>20</td><td><a href="chastota-slov.html">Частота слов</a></td><td>средняя</td><td><a href="../theory/kollekcii-obobshcheniya.html">Коллекции и обобщения</a></td><td class="col-status" hidden></td></tr><tr data-task="treugolnik" data-level="medium"><td>21</td><td><a href="treugolnik.html">Существует ли треугольник</a></td><td>средняя</td><td><a href="../theory/metody.html">Методы</a></td><td class="col-status" hidden></td></tr><tr data-task="kvadraty-chetnyh" data-level="medium"><td>22</td><td><a href="kvadraty-chetnyh.html">Квадраты чётных</a></td><td>средняя</td><td><a href="../theory/metody.html">Методы</a></td><td class="col-status" hidden></td></tr><tr data-task="vyshe-srednego" data-level="medium"><td>23</td><td><a href="vyshe-srednego.html">Выше среднего</a></td><td>средняя</td><td><a href="../theory/linq.html">LINQ</a></td><td class="col-status" hidden></td></tr><tr data-task="bezopasnyy-summator" data-level="medium"><td>24</td><td><a href="bezopasnyy-summator.html">Безопасное сложение</a></td><td>средняя</td><td><a href="../theory/isklyucheniya.html">Исключения</a></td><td class="col-status" hidden></td></tr><tr data-task="skobki" data-level="hard"><td>25</td><td><a href="skobki.html">Правильная скобочная последовательность</a></td><td>сложная</td><td><a href="../theory/kollekcii-obobshcheniya.html">Коллекции и обобщения</a></td><td class="col-status" hidden></td></tr><tr data-task="szhatie-rle" data-level="hard"><td>26</td><td><a href="szhatie-rle.html">Сжатие повторов</a></td><td>сложная</td><td><a href="../theory/stroki.html">Строки</a></td><td class="col-status" hidden></td></tr><tr data-task="anagrammy" data-level="hard"><td>27</td><td><a href="anagrammy.html">Анаграммы</a></td><td>сложная</td><td><a href="../theory/stroki.html">Строки</a></td><td class="col-status" hidden></td></tr><tr data-task="peresechenie" data-level="hard"><td>28</td><td><a href="peresechenie.html">Пересечение наборов</a></td><td>сложная</td><td><a href="../theory/kollekcii-obobshcheniya.html">Коллекции и обобщения</a></td><td class="col-status" hidden></td></tr><tr data-task="gruppirovka-ocenok" data-level="hard"><td>29</td><td><a href="gruppirovka-ocenok.html">Группировка оценок</a></td><td>сложная</td><td><a href="../theory/linq.html">LINQ</a></td><td class="col-status" hidden></td></tr><tr data-task="sortirovka-studentov" data-level="hard"><td>30</td><td><a href="sortirovka-studentov.html">Сортировка студентов</a></td><td>сложная</td><td><a href="../theory/klassy-i-oop.html">Классы и объектно-ориентированное программирование</a></td><td class="col-status" hidden></td></tr>
+      </tbody>
+    </table>
+  </main>
+  <footer class="site-footer">
+    <div class="inner">
+      <p>Колледж инфраструктурных технологий СВФУ. Учебный практикум по языку C#.</p>
+      <p>
+        <button type="button" class="linkish" id="theme-toggle">Тёмная тема</button>
+      </p>
+    </div>
+  </footer>
+  <script>window.TRAINER_ROOT = "../";</script>
+  <script src="../config.js"></script>
+  <script src="../vendor/supabase.js"></script>
+  <script src="../js/site.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/runner.js"></script>
+  <script src="../data/tasks.js"></script>
+  <script src="../data/lessons.js"></script>
+  
+  <script src="../js/app.js"></script>
+</body>
+</html>
