@@ -1,8 +1,5 @@
 -- Схема для Практикума C# (статический сайт + Supabase Auth).
--- Выполните целиком в SQL Editor проекта Supabase.
--- Скрипт идемпотентный: повторный запуск безопасен.
--- Учебный контент (уроки, задачи, справочник) в базу не кладётся:
--- он лежит в статических файлах сайта.
+
 
 CREATE TABLE IF NOT EXISTS public.profiles (
   id uuid PRIMARY KEY REFERENCES auth.users (id) ON DELETE CASCADE,
